@@ -45,6 +45,8 @@ Packages under `com.diabetescompanion` group the monolith by resource: auth, pro
 
 The server checks ownership on every health record. It validates inputs again. It treats the client UUID as the primary key so a retry does not create a second row.
 
+Account routes are `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/refresh`, and `DELETE /api/v1/account`. Health routes use the same names the phone queues: `glucose`, `insulin_type`, `insulin_event`, `meal`, `ketone`, `reminder`, `target`, `slot`, `pregnancy`, `user_profile`, and `diabetes_profile`. `POST /api/v1/sync/upload` accepts a batch of `{entityType, entityId, operation, baseVersion, record}`. `GET /api/v1/sync/changes?since=` returns that account's rows, including soft deletes. A repeated upload with the same clinical content does not create a second row and does not bump the version. A version mismatch returns the stored row and leaves it unchanged. Logs record the entity id and the outcome, not the reading or the dose.
+
 ## Sync and conflicts
 
 Each record has `version`, `createdAt`, `updatedAt`, and a sync state.
