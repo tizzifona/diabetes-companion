@@ -1,5 +1,6 @@
 import 'package:diabetes_companion/app.dart';
 import 'package:diabetes_companion/core/providers.dart';
+import 'package:diabetes_companion/data/app_database.dart';
 import 'package:diabetes_companion/data/profile_repository.dart';
 import 'package:diabetes_companion/domain/profile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,9 +23,12 @@ void main() {
   testWidgets('setup explains the safety boundary before an account exists', (
     tester,
   ) async {
+    final database = AppDatabase.memory();
+    addTearDown(database.close);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          databaseProvider.overrideWithValue(database),
           profileRepositoryProvider.overrideWithValue(
             MemoryProfileRepository(),
           ),
@@ -48,9 +52,14 @@ void main() {
         theme: ThemeChoice.light,
       );
 
+    final database = AppDatabase.memory();
+    addTearDown(database.close);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [profileRepositoryProvider.overrideWithValue(repository)],
+        overrides: [
+          databaseProvider.overrideWithValue(database),
+          profileRepositoryProvider.overrideWithValue(repository),
+        ],
         child: const DiabetesApp(),
       ),
     );

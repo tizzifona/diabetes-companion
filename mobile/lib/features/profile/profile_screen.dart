@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n_ext.dart';
@@ -130,6 +131,28 @@ class ProfileScreen extends ConsumerWidget {
               ),
             ),
           ),
+          const SizedBox(height: 12),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.openGdm),
+            subtitle: Text(l10n.modeGestationalNote),
+            onTap: () => context.push('/gdm'),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.openTargets),
+            subtitle: Text(l10n.targetContextHelp),
+            onTap: () => context.push('/targets'),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            l10n.privacyTitle,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          Text(l10n.privacyBody),
+          const SizedBox(height: 8),
+          Text(l10n.whatStaysOnDevice),
           const SizedBox(height: 24),
           OutlinedButton(
             onPressed: () => _confirmDelete(context, ref),
