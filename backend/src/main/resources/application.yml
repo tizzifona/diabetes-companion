@@ -1,0 +1,30 @@
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/diabetes_companion}
+    username: ${SPRING_DATASOURCE_USERNAME:companion}
+    password: ${SPRING_DATASOURCE_PASSWORD:companion}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:dev-only-secret-change-me-before-any-shared-use}
+    access-minutes: 15
+    refresh-days: 30
+
+logging:
+  level:
+    org.hibernate.SQL: warn
