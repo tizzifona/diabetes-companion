@@ -1,7 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/app_database.dart';
+import '../data/log_store.dart';
 import '../data/profile_repository.dart';
 import '../domain/profile.dart';
+
+final databaseProvider = Provider<AppDatabase>((ref) {
+  throw StateError('AppDatabase is provided from main.');
+});
+
+final logStoreProvider = Provider<LogStore>((ref) {
+  return LogStore(ref.watch(databaseProvider));
+});
 
 final profileRepositoryProvider = Provider<ProfileRepository>((ref) {
   throw StateError('ProfileRepository is provided from main.');
