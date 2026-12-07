@@ -1,0 +1,21 @@
+# Local PostgreSQL for the API. The password is a development default.
+# Do not reuse it in a shared or production environment.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: diabetes_companion
+      POSTGRES_USER: companion
+      POSTGRES_PASSWORD: companion
+    ports:
+      - "5432:5432"
+    volumes:
+      - companion_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U companion -d diabetes_companion"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  companion_pg:
