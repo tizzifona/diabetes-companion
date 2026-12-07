@@ -55,3 +55,24 @@ final reminderListProvider = FutureProvider<List<Reminder>>((ref) async {
   if (profile == null) return const [];
   return ref.watch(logStoreProvider).listReminders(profile.id);
 });
+
+final slotListProvider = FutureProvider<List<MeasurementSlot>>((ref) async {
+  ref.watch(logRevisionProvider);
+  final profile = ref.watch(profileControllerProvider).value;
+  if (profile == null) return const [];
+  return ref.watch(logStoreProvider).listSlots(profile.id);
+});
+
+final targetListProvider = FutureProvider<List<TargetSet>>((ref) async {
+  ref.watch(logRevisionProvider);
+  final profile = ref.watch(profileControllerProvider).value;
+  if (profile == null) return const [];
+  return ref.watch(logStoreProvider).listTargets(profile.id);
+});
+
+final pregnancyProvider = FutureProvider<PregnancyDetails?>((ref) async {
+  ref.watch(logRevisionProvider);
+  final profile = ref.watch(profileControllerProvider).value;
+  if (profile == null) return null;
+  return ref.watch(logStoreProvider).pregnancyFor(profile.id);
+});

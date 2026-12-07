@@ -2,14 +2,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/gdm/gdm_page.dart';
+import '../../features/home/home_page.dart';
+import '../../features/insights/insights_page.dart';
 import '../../features/logging/glucose_page.dart';
 import '../../features/logging/insulin_page.dart';
 import '../../features/logging/ketone_page.dart';
 import '../../features/logging/meal_page.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/profile/profile_screen.dart';
+import '../../features/profile/targets_page.dart';
 import '../../features/shell/app_shell.dart';
-import '../../features/shell/section_screen.dart';
 import '../providers.dart';
 
 final routerRefreshProvider = Provider<ValueNotifier<int>>((ref) {
@@ -95,6 +98,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/insulin/reminder/new',
         builder: (context, state) => const ReminderEditor(),
       ),
+      GoRoute(path: '/gdm', builder: (context, state) => const GdmPage()),
+      GoRoute(
+        path: '/targets',
+        builder: (context, state) => const TargetsPage(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return AppShell(navigationShell: navigationShell);
@@ -104,8 +112,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/home',
-                builder: (context, state) =>
-                    const SectionScreen(section: AppSection.home),
+                builder: (context, state) => const HomePage(),
               ),
             ],
           ),
@@ -129,8 +136,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/insights',
-                builder: (context, state) =>
-                    const SectionScreen(section: AppSection.insights),
+                builder: (context, state) => const InsightsPage(),
               ),
             ],
           ),
