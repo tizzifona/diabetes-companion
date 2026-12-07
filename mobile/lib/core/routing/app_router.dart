@@ -2,6 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/logging/glucose_page.dart';
+import '../../features/logging/insulin_page.dart';
+import '../../features/logging/ketone_page.dart';
+import '../../features/logging/meal_page.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/shell/app_shell.dart';
@@ -42,6 +46,55 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/onboarding',
         builder: (context, state) => const OnboardingScreen(),
       ),
+      GoRoute(
+        path: '/glucose/new',
+        builder: (context, state) => const GlucoseEditor(),
+      ),
+      GoRoute(
+        path: '/glucose/entry/:id',
+        builder: (context, state) =>
+            GlucoseEditor(existingId: state.pathParameters['id']),
+      ),
+      GoRoute(
+        path: '/meals/new',
+        builder: (context, state) => const MealEditor(),
+      ),
+      GoRoute(
+        path: '/meals/:id',
+        builder: (context, state) =>
+            MealEditor(existingId: state.pathParameters['id']),
+      ),
+      GoRoute(path: '/meals', builder: (context, state) => const MealPage()),
+      GoRoute(
+        path: '/ketones/new',
+        builder: (context, state) => const KetoneEditor(),
+      ),
+      GoRoute(
+        path: '/ketones/:id',
+        builder: (context, state) =>
+            KetoneEditor(existingId: state.pathParameters['id']),
+      ),
+      GoRoute(
+        path: '/ketones',
+        builder: (context, state) => const KetonePage(),
+      ),
+      GoRoute(
+        path: '/insulin/type/new',
+        builder: (context, state) => const InsulinTypeEditor(),
+      ),
+      GoRoute(
+        path: '/insulin/type/:id',
+        builder: (context, state) =>
+            InsulinTypeEditor(existingId: state.pathParameters['id']),
+      ),
+      GoRoute(
+        path: '/insulin/dose/new',
+        builder: (context, state) => const InsulinDoseEditor(),
+      ),
+      GoRoute(
+        path: '/insulin/reminder/new',
+        builder: (context, state) => const ReminderEditor(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return AppShell(navigationShell: navigationShell);
@@ -60,8 +113,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/glucose',
-                builder: (context, state) =>
-                    const SectionScreen(section: AppSection.glucose),
+                builder: (context, state) => const GlucosePage(),
               ),
             ],
           ),
@@ -69,8 +121,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/insulin',
-                builder: (context, state) =>
-                    const SectionScreen(section: AppSection.insulin),
+                builder: (context, state) => const InsulinPage(),
               ),
             ],
           ),
